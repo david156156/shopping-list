@@ -4,13 +4,15 @@ import { VitePWA } from 'vite-plugin-pwa';
 // באתר GitHub Pages האפליקציה יושבת בתת-תיקייה בשם המאגר; בפיתוח — בשורש.
 const PAGES_BASE = '/shopping-list/';
 
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? PAGES_BASE : '/',
+// הבנייה ו-vite preview (שמגיש את הבנייה) משתמשים באותה תת-תיקייה.
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? PAGES_BASE : '/',
   plugins: [
     VitePWA({
       // גרסה חדשה מתעדכנת לבד בפתיחה הבאה של האפליקציה, בלי לשאול.
       registerType: 'autoUpdate',
-      includeAssets: ['favicon-48.png', 'apple-touch-icon.png'],
+      // האייקונים כבר נכללים ב-globPatterns למטה — בלי כפילות ברשימת השמירה.
+      includeManifestIcons: false,
       manifest: {
         name: 'רשימת קניות',
         short_name: 'קניות',
