@@ -19,10 +19,10 @@ export function collectCheckedGroups(state: AppState): ListGroup[] {
 }
 
 /** הסמל משני צידי שם הקטגוריה בטקסט המועתק, כדי שהשם יבלוט בין הפריטים. */
-export const CATEGORY_MARK = '🔸';
+export const CATEGORY_MARK = '──';
 
 /**
- * הטקסט לפי בקשת המשתמש: שם הקטגוריה בין שני סמלים (🔸 שם 🔸), מתחתיו פריט בכל שורה בלי סימן לפניו,
+ * הטקסט לפי בקשת המשתמש: שם הקטגוריה בין שני סמלים (── שם ──), מתחתיו פריט בכל שורה בלי סימן לפניו,
  * ושורה ריקה בין קטגוריות. בלי פריטים מסומנים — מחרוזת ריקה.
  */
 export function formatGroups(groups: readonly ListGroup[]): string {
