@@ -18,13 +18,16 @@ export function collectCheckedGroups(state: AppState): ListGroup[] {
     .filter((group) => group.items.length > 0);
 }
 
+/** הסמל משני צידי שם הקטגוריה בטקסט המועתק, כדי שהשם יבלוט בין הפריטים. */
+export const CATEGORY_MARK = '🔸';
+
 /**
- * הטקסט לפי בקשת המשתמש: שם הקטגוריה כמו שהוא, מתחתיו פריט בכל שורה בלי סימן לפניו,
+ * הטקסט לפי בקשת המשתמש: שם הקטגוריה בין שני סמלים (🔸 שם 🔸), מתחתיו פריט בכל שורה בלי סימן לפניו,
  * ושורה ריקה בין קטגוריות. בלי פריטים מסומנים — מחרוזת ריקה.
  */
 export function formatGroups(groups: readonly ListGroup[]): string {
   return groups
-    .map((group) => [group.categoryName, ...group.items].join('\n'))
+    .map((group) => [`${CATEGORY_MARK} ${group.categoryName} ${CATEGORY_MARK}`, ...group.items].join('\n'))
     .join('\n\n');
 }
 
