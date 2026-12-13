@@ -29,7 +29,7 @@ describe('formatGroups', () => {
       { categoryName: 'מוצרי חלב', items: ['חלב', 'חמאה'] },
       { categoryName: 'פירות', items: ['תפוחים'] },
     ]);
-    expect(text).toBe('*מוצרי חלב*\n- חלב\n- חמאה\n\n*פירות*\n- תפוחים');
+    expect(text).toBe('~מוצרי חלב~\nחלב\nחמאה\n\n~פירות~\nתפוחים');
   });
 
   it('בלי קבוצות — מחרוזת ריקה', () => {
@@ -52,7 +52,7 @@ describe('formatDate', () => {
 describe('formatListText', () => {
   it('מוסיף כותרת עם תאריך ושורה ריקה לפני הקטגוריות', () => {
     const text = formatListText([{ categoryName: 'פירות', items: ['תפוחים'] }], new Date(2026, 11, 12));
-    expect(text).toBe('🛒 רשימת קניות 12.12.2026\n\n*פירות*\n- תפוחים');
+    expect(text).toBe('🛒 רשימת קניות 12.12.2026\n\n~פירות~\nתפוחים');
   });
 });
 

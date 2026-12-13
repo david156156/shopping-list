@@ -19,12 +19,12 @@ export function collectCheckedGroups(state: AppState): ListGroup[] {
 }
 
 /**
- * טקסט להדבקה בוואטסאפ: שם קטגוריה מודגש (*...*) ומתחתיו רשימה עם "-",
+ * הטקסט לפי בקשת המשתמש: שם הקטגוריה בין טילדות (~...~), מתחתיו פריט בכל שורה בלי סימן לפניו,
  * ושורה ריקה בין קטגוריות. בלי פריטים מסומנים — מחרוזת ריקה.
  */
 export function formatGroups(groups: readonly ListGroup[]): string {
   return groups
-    .map((group) => [`*${group.categoryName}*`, ...group.items.map((name) => `- ${name}`)].join('\n'))
+    .map((group) => [`~${group.categoryName}~`, ...group.items].join('\n'))
     .join('\n\n');
 }
 
